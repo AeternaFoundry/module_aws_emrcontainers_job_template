@@ -34,6 +34,8 @@ Optional:
     - region
     - tags
     - tags_all
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -78,6 +80,9 @@ EOT
       job_tags      = optional(map(string))
       release_label = string
     })
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

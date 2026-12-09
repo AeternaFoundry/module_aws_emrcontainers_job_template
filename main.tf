@@ -67,5 +67,12 @@ resource "aws_emrcontainers_job_template" "emrcontainers_job_templates" {
     job_tags      = each.value.job_template_data.job_tags
     release_label = each.value.job_template_data.release_label
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 
